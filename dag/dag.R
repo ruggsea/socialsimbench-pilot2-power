@@ -1,12 +1,12 @@
 # Formal causal DAG for socialsimbench pilot 2 (dagitty). Run: Rscript dag.R
 library(dagitty)
 g <- dagitty('dag {
-  Context [exposure,pos="0,0"]
+  Context [exposure,pos="1.5,-0.5"]
   LLM [exposure,pos="0,2"]
   Foil [pos="0,1"]
   User [pos="0,3"]
   Period [pos="0,4"]
-  Side [pos="2.5,4.2"]
+  Side [pos="3.5,2.1"]
   Bonus [pos="0,5.5"]
   MinTime [pos="0,6.3"]
   Practice [pos="0,7.1"]
