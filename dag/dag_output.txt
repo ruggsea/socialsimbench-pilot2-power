@@ -1,0 +1,46 @@
+
+== Total effect of Context on Correct ==
+ {}
+Is {} a valid adjustment set: TRUE
+Is {Time} a valid adjustment set: FALSE
+Is {Attention} a valid adjustment set: TRUE
+Is {Side, Order} a valid adjustment set: TRUE
+
+== Total effect of LLM on Correct ==
+ {}
+Is {} a valid adjustment set: TRUE
+Is {Time} a valid adjustment set: FALSE
+Is {Attention} a valid adjustment set: TRUE
+Is {Side, Order} a valid adjustment set: TRUE
+
+== Why not adjust for Time: paths from Context to Correct through Time ==
+ [1] "Context -> Difficulty -> Choice -> Correct"                                                  
+ [2] "Context -> Difficulty -> Time <- Effort -> Choice -> Correct"                                
+ [3] "Context -> Difficulty -> Time <- Effort <- Order -> Strategy -> Choice -> Correct"           
+ [4] "Context -> Difficulty -> Time <- MinTime -> Effort -> Choice -> Correct"                     
+ [5] "Context -> Difficulty -> Time <- MinTime -> Effort <- Order -> Strategy -> Choice -> Correct"
+ [6] "Context -> Difficulty -> Time <- Skill -> Choice -> Correct"                                 
+ [7] "Context -> Time <- Difficulty -> Choice -> Correct"                                          
+ [8] "Context -> Time <- Effort -> Choice -> Correct"                                              
+ [9] "Context -> Time <- Effort <- Order -> Strategy -> Choice -> Correct"                         
+[10] "Context -> Time <- MinTime -> Effort -> Choice -> Correct"                                   
+[11] "Context -> Time <- MinTime -> Effort <- Order -> Strategy -> Choice -> Correct"              
+[12] "Context -> Time <- Skill -> Choice -> Correct"                                               
+
+== Testable implications among observed variables (first 15) ==
+Attn _||_ Cntx
+Attn _||_ Crrc | Choc, Side
+Attn _||_ Foil
+Attn _||_ LLM
+Attn _||_ Perd
+Attn _||_ Prct
+Attn _||_ Side
+Attn _||_ User
+Bons _||_ Cntx
+Bons _||_ Crrc | Choc, Side
+Bons _||_ Foil
+Bons _||_ LLM
+Bons _||_ MnTm
+Bons _||_ Ordr
+Bons _||_ Perd
+total: 65
