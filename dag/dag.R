@@ -6,7 +6,7 @@ g <- dagitty('dag {
   Foil [pos="0,1"]
   User [pos="0,3"]
   Period [pos="0,4"]
-  Side [pos="2,3.2"]
+  Side [pos="2.5,4.2"]
   Bonus [pos="0,5.5"]
   MinTime [pos="0,6.3"]
   Practice [pos="0,7.1"]
