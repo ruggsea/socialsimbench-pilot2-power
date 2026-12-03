@@ -39,3 +39,7 @@ The accuracies assumed in `simulate_study.R` are assumptions, not estimates.
 - Response time and post length are consequences of the round, not causes to adjust for; time has no valid adjustment set, and adjusting for it biases the comparisons.
 
 `dag/plot.R` draws `dag/dag.png` with ggdag (node roles, the two routes to a right answer coloured); `dag/plot_base.R` is a plain dagitty plot with no extra packages (it reads the same `dag.dagitty`).
+
+## Results (3 December 2026)
+
+`runs/power_table_2026-12-03.md`: output of `power_table.py` over all simulated studies. H1 and H2 at 60% control accuracy: 500 studies per sample size; at 55%: 300; H3 (likelihood-ratio test, 100 bootstrap draws): 200 studies at 260 participants. The 260-participant row with n=200 comes from the H3 runs, which also record H1 and H2.
