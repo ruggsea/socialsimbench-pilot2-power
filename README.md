@@ -32,4 +32,10 @@ The accuracies assumed in `simulate_study.R` are assumptions, not estimates.
 
 ## Causal diagram (dag/)
 
-`dag/dag.R` defines the causal diagram of the study in [dagitty](https://www.dagitty.net) (also saved as `dag/dag.dagitty`, which can be pasted into dagitty.net) and checks, for the effects of showing the persona context and of the LLM on a correct answer, which adjustment sets are valid. Output in `dag/dag_output.txt`: no adjustment is needed (both are randomised), and adjusting for time spent is not valid, because time is caused by both round difficulty and participant effort and skill, so conditioning on it opens 11 non-causal paths. `dag/plot.R` draws `dag/dag.png` with ggdag (node roles, the two routes coloured); `dag/plot_base.R` is a plain dagitty plot with no extra packages.
+`dag/dag.R` defines the causal diagram of the study in [dagitty](https://www.dagitty.net) (also saved as `dag/dag.dagitty`, which can be pasted into dagitty.net) and lists the valid adjustment sets for each comparison; output in `dag/dag_output.txt`. Version 2 (3 December 2026) was corrected after two independent reviews against the study code:
+
+- Showing the five posts is not a separate randomised factor: it comes with the part, and Part 1 is always first, has a 30 s instead of 10 s wait and asks a different question. Part 1 vs Part 2 is identified only as the effect of all of these together; the effect of the posts alone is not identified, so the difference is descriptive.
+- The other post (a stranger's real post, or one of four LLMs) is one variable. The LLMs compared with each other (H2) need no adjustment, because all four wrote for the same 40 users. An LLM compared with the control rounds does need it: control rounds use 103 users, model rounds 40, so that comparison is made on the 40 shared users only.
+- Response time and post length are consequences of the round, not causes to adjust for; time has no valid adjustment set, and adjusting for it biases the comparisons.
+
+`dag/plot.R` draws `dag/dag.png` with ggdag (node roles, the two routes to a right answer coloured); `dag/plot_base.R` is a plain dagitty plot with no extra packages (it reads the same `dag.dagitty`).

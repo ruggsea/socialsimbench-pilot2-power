@@ -1,46 +1,34 @@
 
-== Total effect of Context on Correct ==
+== Part -> Correct: minimal adjustment sets
  {}
-Is {} a valid adjustment set: TRUE
-Is {Time} a valid adjustment set: FALSE
-Is {Attention} a valid adjustment set: TRUE
-Is {Side, Order} a valid adjustment set: TRUE
 
-== Total effect of LLM on Correct ==
+== Context -> Correct: minimal adjustment sets
+{ MinTime, Position, Question }
+{ Part }
+
+== Opponent -> Correct: minimal adjustment sets
+{ User }
+{ Pool }
+
+== Side -> Correct: minimal adjustment sets
  {}
-Is {} a valid adjustment set: TRUE
-Is {Time} a valid adjustment set: FALSE
-Is {Attention} a valid adjustment set: TRUE
-Is {Side, Order} a valid adjustment set: TRUE
 
-== Why not adjust for Time: paths from Context to Correct through Time ==
- [1] "Context -> Difficulty -> Choice -> Correct"                                                  
- [2] "Context -> Difficulty -> Time <- Effort -> Choice -> Correct"                                
- [3] "Context -> Difficulty -> Time <- Effort <- Order -> Strategy -> Choice -> Correct"           
- [4] "Context -> Difficulty -> Time <- MinTime -> Effort -> Choice -> Correct"                     
- [5] "Context -> Difficulty -> Time <- MinTime -> Effort <- Order -> Strategy -> Choice -> Correct"
- [6] "Context -> Difficulty -> Time <- Skill -> Choice -> Correct"                                 
- [7] "Context -> Time <- Difficulty -> Choice -> Correct"                                          
- [8] "Context -> Time <- Effort -> Choice -> Correct"                                              
- [9] "Context -> Time <- Effort <- Order -> Strategy -> Choice -> Correct"                         
-[10] "Context -> Time <- MinTime -> Effort -> Choice -> Correct"                                   
-[11] "Context -> Time <- MinTime -> Effort <- Order -> Strategy -> Choice -> Correct"              
-[12] "Context -> Time <- Skill -> Choice -> Correct"                                               
+== Time -> Correct: minimal adjustment sets
 
-== Testable implications among observed variables (first 15) ==
-Attn _||_ Cntx
-Attn _||_ Crrc | Choc, Side
-Attn _||_ Foil
-Attn _||_ LLM
-Attn _||_ Perd
-Attn _||_ Prct
-Attn _||_ Side
-Attn _||_ User
-Bons _||_ Cntx
-Bons _||_ Crrc | Choc, Side
-Bons _||_ Foil
-Bons _||_ LLM
-Bons _||_ MnTm
-Bons _||_ Ordr
-Bons _||_ Perd
-total: 65
+== Length -> Correct: minimal adjustment sets
+{ Opponent, User }
+
+== Checks
+  Opponent adjusting for {}: FALSE
+  Opponent adjusting for {User}: TRUE
+  Opponent adjusting for {Pool}: TRUE
+  Opponent adjusting for {Time}: FALSE
+  Opponent adjusting for {Attention}: FALSE
+  Part adjusting for {}: TRUE
+  Part adjusting for {Time}: FALSE
+  Context adjusting for {}: FALSE
+  Context adjusting for {RoundPos, Side}: FALSE
+
+Within model rounds the pool is the same for every LLM (40 users x 4 LLMs), so Pool is constant and the LLM contrasts need {}.
+
+Testable implications: 120

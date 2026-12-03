@@ -1,26 +1,30 @@
 dag {
-AIsigns [latent,pos="1.000,2.800"]
-Attention [pos="2.000,7.200"]
-Bonus [pos="0.000,5.500"]
-Choice [pos="3.000,3.200"]
-Context [exposure,pos="1.500,-0.500"]
-Correct [outcome,pos="4.000,3.200"]
-Difficulty [latent,pos="2.000,1.600"]
-Distinct [latent,pos="1.000,0.300"]
-Effort [latent,pos="1.000,5.800"]
-Fit [latent,pos="1.000,1.900"]
-Foil [pos="0.000,1.000"]
-LLM [exposure,pos="0.000,2.000"]
-MinTime [pos="0.000,6.300"]
-Order [pos="0.000,7.900"]
-Period [pos="0.000,4.000"]
-Practice [pos="0.000,7.100"]
-Side [pos="3.500,2.100"]
-Skill [latent,pos="1.000,6.700"]
-Strategy [latent,pos="1.000,7.600"]
-Time [pos="2.000,5.600"]
-Typical [latent,pos="1.000,1.100"]
-User [pos="0.000,3.000"]
+AIsigns [latent,pos="1.700,1.000"]
+Attention [pos="2.700,7.200"]
+Bonus [pos="0.000,5.800"]
+Choice [pos="3.300,3.300"]
+Context [pos="1.000,-1.800"]
+Correct [outcome,pos="4.300,3.300"]
+Difficulty [latent,pos="2.600,2.300"]
+Distinct [latent,pos="1.700,2.800"]
+Effort [latent,pos="1.700,6.000"]
+Fit [latent,pos="1.700,1.900"]
+Length [pos="1.700,4.600"]
+MinTime [pos="1.000,-0.400"]
+Opponent [exposure,pos="0.000,1.800"]
+Part [exposure,pos="0.000,-0.750"]
+Period [pos="0.800,4.500"]
+Pool [pos="0.000,3.400"]
+Position [pos="1.000,-1.100"]
+PracticeItem [pos="0.000,6.800"]
+Question [pos="1.000,0.300"]
+RoundPos [pos="0.000,7.800"]
+Side [pos="3.900,2.000"]
+Skill [latent,pos="1.700,7.000"]
+Strategy [latent,pos="1.700,8.000"]
+Time [pos="2.700,5.600"]
+Typical [latent,pos="1.700,3.700"]
+User [pos="0.800,3.400"]
 AIsigns -> Difficulty
 Bonus -> Effort
 Choice -> Correct
@@ -34,19 +38,31 @@ Effort -> Attention
 Effort -> Choice
 Effort -> Time
 Fit -> Difficulty
-Foil -> AIsigns
-Foil -> Fit
-LLM -> AIsigns
-LLM -> Fit
+Length -> AIsigns
+Length -> Choice
+Length -> Time
 MinTime -> Effort
 MinTime -> Time
-Order -> Effort
-Order -> Strategy
+Opponent -> AIsigns
+Opponent -> Fit
+Opponent -> Length
+Part -> Context
+Part -> MinTime
+Part -> Position
+Part -> Question
 Period -> Fit
 Period -> Typical
-Practice -> Strategy
+Pool -> Opponent
+Pool -> User
+Position -> Effort
+Position -> Strategy
+PracticeItem -> Strategy
+Question -> Strategy
+RoundPos -> Effort
+RoundPos -> Strategy
 Side -> Choice
 Side -> Correct
+Skill -> Attention
 Skill -> Choice
 Skill -> Time
 Strategy -> Choice
@@ -54,6 +70,8 @@ Time -> Choice
 Typical -> Difficulty
 User -> Distinct
 User -> Fit
+User -> Length
+User -> Period
 User -> Typical
 }
 
