@@ -55,20 +55,7 @@ h2 <- function(d) {
   r <- do.call(rbind, res); r$p_holm <- p.adjust(r$p_one_sided, "holm"); r
 }
 
-# H3 as preregistered: Pearson dispersion of per-post fooled counts against simulations that keep each model's rate,
-# each participant's accuracy and each user's effect but give posts no effect (simulated from the H2 model without (1|post))
-h3_dispersion <- function(d, nsim = 2000) {
-  x <- d[d$part == 1 & d$kind == "model", ]; x$model <- relevel(factor(x$model), REF)
-  stat <- function(y) { cnt <- tapply(y, x$post, sum); n <- tapply(y, x$post, length); p <- sum(cnt) / sum(n)
-                        sum((cnt - n * p)^2 / (n * p * (1 - p))) }
-  obs <- stat(1 - x$correct)
-  m0 <- glmer(correct ~ model + (1 | participant) + (1 | shown_user), x, family = binomial)
-  sims <- simulate(m0, nsim)
-  null <- sapply(sims, function(y) stat(1 - y))
-  list(test = "H3 (dispersion, preregistered)", statistic = obs, p = (1 + sum(null >= obs)) / (1 + length(null)))
-}
-
-# H3 as Azza proposes: likelihood-ratio test of the post random effect in the H2 model, with a parametric bootstrap
+# H3 (Ruggero chose this test on 3 Dec 2026, replacing the dispersion test): likelihood-ratio test of the post random effect in the H2 model, with a parametric bootstrap
 # (the variance cannot be negative, so the plain chi-square is conservative); effect size = SD of post effects and its ICC
 h3_lrt <- function(d, nboot = 1000) {
   x <- d[d$part == 1 & d$kind == "model", ]; x$model <- relevel(factor(x$model), REF)
@@ -82,11 +69,11 @@ h3_lrt <- function(d, nboot = 1000) {
   }, error = function(e) NA))
   failed <- sum(is.na(boot)); boot <- boot[!is.na(boot)]
   sd_post <- attr(VarCorr(m1)$post, "stddev"); vc <- sapply(VarCorr(m1), function(v) v[1])
-  list(test = "H3 (LRT, parametric bootstrap)", LR = lr, p = (1 + sum(boot >= lr)) / (1 + length(boot)), failed_refits = failed, sd_post = sd_post,
+  list(test = "H3 (LRT, parametric bootstrap, preregistered)", LR = lr, p = (1 + sum(boot >= lr)) / (1 + length(boot)), failed_refits = failed, sd_post = sd_post,
        icc_post = vc["post"] / (sum(vc) + pi^2 / 3))
 }
 
 if (exists("d")) {
   d <- exclude_attention(d, attn, exclude)
-  print(h1(d)); print(h2(d)); print(h3_dispersion(d)); print(h3_lrt(d))
+  print(h1(d)); print(h2(d)); print(h3_lrt(d))
 }
