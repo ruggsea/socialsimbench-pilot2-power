@@ -42,4 +42,4 @@ The accuracies assumed in `simulate_study.R` are assumptions, not estimates.
 
 ## Results (3 December 2026)
 
-`runs/power_table_2026-12-03.md`: output of `power_table.py` over all simulated studies. H1 and H2 at 60% control accuracy: 500 studies per sample size; at 55%: 300; H3 (likelihood-ratio test, 100 bootstrap draws): 200 studies at 260 participants. The 260-participant row with n=200 comes from the H3 runs, which also record H1 and H2.
+`runs/power_table_2026-12-03.md`: output of `power_table.py` over all simulated studies. H1 and H2 at 60% control accuracy: 500 studies per sample size; at 55%: 300; H3 (likelihood-ratio test, 100 bootstrap draws): 200 studies at each sample size. The rows with n=200 come from the H3 runs, which also record H1 and H2.
