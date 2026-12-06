@@ -1,12 +1,12 @@
 # Confirmatory analysis of pilot 2, as preregistered (section 5). Input: a CSV with one row per scored round:
 #   participant, part (1 = with the user's posts, 2 = without), kind (model / control), model, shown_user, post, correct (0/1)
-# plus, for exclusions, a CSV of attention checks: participant, failed (0/1) per check.
-# Usage: Rscript analyze.R answers.csv [attention.csv] [exclude = none|both|either]
+# plus, for exclusions, a CSV of attention checks: participant, part, failed (0/1) per check.
+# Usage: Rscript analyze.R answers.csv [attention.csv] [exclude = either (default, preregistered) | both | none (sensitivity)]
 suppressMessages(library(lme4))
 args <- commandArgs(TRUE)
 if (sys.nframe() == 0 && length(args)) {   # run as a script; when sourced (tests, power_sim.R) only define the functions
   d <- read.csv(args[1]); attn <- if (length(args) > 1 && file.exists(args[2])) read.csv(args[2]) else NULL
-  exclude <- if (length(args) > 2) args[3] else "none"
+  exclude <- if (length(args) > 2) args[3] else "either"   # S54: one failed check excludes (prereg section 5)
 }
 REF <- "gpt-5.5"
 
@@ -73,7 +73,15 @@ h3_lrt <- function(d, nboot = 1000) {
        icc_post = vc["post"] / (sum(vc) + pi^2 / 3))
 }
 
+report_attention <- function(attn, d) {   # counts the prereg asks for: failures per part, both, analysed N
+  f <- tapply(attn$failed, list(attn$participant, attn$part), sum); f[is.na(f)] <- 0
+  cat(sprintf("Attention: failed Part 1 %d, failed Part 2 %d, failed both %d, of %d participants\n",
+              sum(f[, "1"] > 0), sum(f[, "2"] > 0), sum(f[, "1"] > 0 & f[, "2"] > 0), nrow(f)))
+}
+
 if (exists("d")) {
+  if (!is.null(attn)) report_attention(attn, d)
   d <- exclude_attention(d, attn, exclude)
+  cat(sprintf("Exclusion rule: %s; analysed participants: %d\n", exclude, length(unique(d$participant))))
   print(h1(d)); print(h2(d)); print(h3_lrt(d))
 }

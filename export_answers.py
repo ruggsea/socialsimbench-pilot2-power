@@ -1,7 +1,7 @@
 """Export the app's answer database to the two CSVs analyze.R reads.
 answers.csv: participant, part, kind, model, shown_user, post, correct, resp_seconds, real_side (scored rounds only:
   Part 1 model and control rounds, Part 2 model rounds; practice and attention rounds are left out)
-attention.csv: participant, failed (one row per attention check)
+attention.csv: participant, part, failed (one row per attention check)
 Only completed sessions (every round of the stored session answered) are exported; that is the preregistered rule.
 Usage: python3 export_answers.py guesses.db STUDY_ID outdir"""
 import csv, json, sqlite3, sys, os
@@ -17,11 +17,11 @@ os.makedirs(out, exist_ok=True)
 with open(f"{out}/answers.csv", "w", newline="") as fa, open(f"{out}/attention.csv", "w", newline="") as ft:
     wa, wt = csv.writer(fa), csv.writer(ft)
     wa.writerow(["participant", "part", "kind", "model", "shown_user", "post", "correct", "resp_seconds", "real_side"])
-    wt.writerow(["participant", "failed"])
+    wt.writerow(["participant", "part", "failed"])
     n = 0
     for sid, pid, item, user, model, correct, rs, side, kind, _ in rows:
         if sid not in done: continue
-        if kind == "attention": wt.writerow([pid, 1 - correct]); continue
+        if kind == "attention": wt.writerow([pid, 2 if "nocontext" in item else 1, 1 - correct]); continue
         if kind in ("model", "sanity", "nocontext"):
             part = 2 if kind == "nocontext" else 1
             ctl = kind == "sanity"
