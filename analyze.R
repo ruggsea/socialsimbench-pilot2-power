@@ -102,7 +102,7 @@ accuracy_table <- function(d) {
 }
 
 report_attention <- function(attn, d) {   # counts the prereg asks for: failures per part, both, analysed N
-  f <- tapply(attn$failed, list(attn$participant, attn$part), sum); f[is.na(f)] <- 0
+  f <- tapply(attn$failed, list(attn$participant, factor(attn$part, levels = 1:2)), sum); f[is.na(f)] <- 0
   cat(sprintf("Attention: failed Part 1 %d, failed Part 2 %d, failed both %d, of %d participants\n",
               sum(f[, "1"] > 0), sum(f[, "2"] > 0), sum(f[, "1"] > 0 & f[, "2"] > 0), nrow(f)))
 }
